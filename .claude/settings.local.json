@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npx create-next-app@latest nest-app --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --turbopack)",
+      "Bash(npx shadcn@latest add button card input label select table badge dialog textarea tabs separator dropdown-menu progress toast sonner -y)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(for comp in card input label select table badge dialog textarea tabs separator dropdown-menu progress sonner)",
+      "Bash(do echo \"Installing $comp...\")",
+      "Bash(done)",
+      "Bash(npx prisma init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx prisma migrate:*)",
+      "Bash(npx next build:*)",
+      "Bash(npx prisma generate:*)",
+      "Bash(ls:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(pkill:*)",
+      "Bash(npx next dev)",
+      "Bash(sqlite3:*)",
+      "Bash(echo:*)",
+      "WebFetch(domain:www.adaptionlabs.ai)",
+      "Bash(npx prisma db push:*)",
+      "Bash(taskkill:*)",
+      "Bash(python -m json.tool:*)",
+      "WebFetch(domain:openai.com)",
+      "WebFetch(domain:job-boards.greenhouse.io)",
+      "Bash(node:*)",
+      "WebFetch(domain:careers.salesforce.com)",
+      "WebFetch(domain:www.metacareers.com)",
+      "WebFetch(domain:jobs.apple.com)",
+      "WebFetch(domain:jobs.ashbyhq.com)",
+      "WebFetch(domain:www.amazon.jobs)",
+      "Bash(python -c:*)",
+      "Bash(git add .gitignore CLAUDE.md README.md components.json eslint.config.mjs next.config.ts package.json package-lock.json postcss.config.mjs tsconfig.json prisma/ public/ resume/ src/ .claude/)"
+    ]
+  }
+}

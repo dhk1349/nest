@@ -1,0 +1,221 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+%----------FONT OPTIONS----------
+% sans-serif
+\usepackage[default]{lato}
+% \usepackage[sfdefault]{roboto}  % Alternative font
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Donghoon Han} \\ \vspace{5pt}
+    \small 
+    \faMobile \ +82 10-4232-1349 $|$ 
+    \href{mailto:dhk1349@gmail.com}{\faEnvelope \ dhk1349@gmail.com} $|$ 
+    \href{https://linkedin.com/in/dhk1349}{\faLinkedin \ linkedin.com/in/dhk1349} $|$
+    \href{https://github.com/dhk1349}{\faGithub \ github.com/dhk1349} $|$
+    \href{https://dhk1349.github.io/}{\faGlobe \ dhk1349.github.io}
+\end{center}
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Core AI}{: LLM Inference Optimization, KV Cache Compression, RAG, Vision-Language Models (VLM)} \\
+     \textbf{Frameworks}{: PyTorch, vLLM, Triton Inference Server, ONNX, TensorRT, HuggingFace} \\
+     \textbf{Infrastructure}{: AWS (EC2, S3), Docker, Vector Databases} \\
+     \textbf{Languages}{: Python, C++, SQL}
+    }}
+ \end{itemize}
+
+
+%-----------PROFESSIONAL EXPERIENCE-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Dnotitia}{Seoul, South Korea}
+      {Deep Learning Engineer}{May 2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{\textit{Dnotitia is a pre-Series A Vector DB startup (raised $\approx$\$15M) specializing in on-device AI and DB technology.}}
+        \resumeItem{\textbf{LLM Inference Optimization:} Engineering high-performance inference engines for Vector DBs. Implementing \textbf{KV cache compression} algorithms to minimize memory footprint while preserving retrieval accuracy.} 
+        \resumeItem{\textbf{VLM Research:} Investigating training dynamics of \textbf{Multilingual Multimodal Models}. Enhancing cross-lingual capabilities and performance stability in vision-language tasks.}
+        \resumeItem{\textbf{Retrieval Systems:} Optimizing retrieval latency in RAG (Retrieval-Augmented Generation) pipelines.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Buzzni}{Seoul, South Korea}
+      {Deep Learning Research Engineer (Technical Research Personnel)}{July 2023 -- Apr 2025}
+      \resumeItemListStart
+        \resumeItem{\textbf{Short-form AI Service:} Architected a video generation pipeline converting long-form content to short-form using AI models. Optimized inference latency to \textbf{$<60\,\mathrm{s}$} per video with \textbf{90\% pipeline efficiency}.}
+        \resumeItem{\textbf{Business Impact:} Led technical prototyping and successfully secured commercial contracts with major retailers (CJ OnStyle, Shinsegae, and other Korean E-commerce corporates).}
+        \resumeItem{\textbf{Search Engine Optimization:} Improved product image embedding models using metric learning, achieving a \textbf{+7.43\%p accuracy gain} in retrieval performance.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Seoul National University}{Seoul, South Korea}
+      {M.S. in Artificial Intelligence (GPA: 3.9/4.3)}{Mar 2021 -- Aug 2023}
+      \resumeItemListStart
+        \resumeItem{Advisor: Prof. Nojun Kwak @ Machine Intelligence and Pattern Analysis Laboratory (MIPAL)}
+        \resumeItem{Full Scholarship: AI Fellowship Recipient}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Kyung Hee University}{Seoul, South Korea}
+      {B.E. in Computer Science / B.A. in International Studies}{Mar 2017 -- Feb 2021}
+      \resumeItemListStart
+        \resumeItem{Magna Cum Laude (GPA: 3.94/4.3). Relevant Coursework: Algorithms, Data Structures, Operating Ststem, etc}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------ACADEMIC RESEARCH PROJECTS-----------
+\section{Academic Research Projects (Industry Collaboration)}
+  \resumeSubHeadingListStart
+      
+    \resumeProjectHeading
+      {\textbf{Multimodal Pretraining Model Research} $|$ \emph{NAVER}}{Jan 2022 -- Mar 2023}
+      \resumeItemListStart
+        \resumeItem{Spearheaded research on multimodal pretraining (Video/Text) to enhance the throughput of the models.}
+        \resumeItem{Managed full R\&D lifecycle: literature review, model design, and distributed training on multi-GPU clusters.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Generative Inpainting Technology} $|$ \emph{KETI (Korea Electronics Technology Institute)}}{Apr 2021 -- Apr 2022}
+      \resumeItemListStart
+        \resumeItem{Developed self-supervised inpainting models to restore occluded image regions using visual commonsense.}
+        \resumeItem{Deployed model microservices using Docker/Flask; benchmarked Partial and Gated Convolution architectures.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{AI-based PD Signal Detection} $|$ \emph{LS Cable \& System}}{Jan 2021 -- Aug 2021}
+      \resumeItemListStart
+        \resumeItem{Designed anomaly detection models for submarine cable Partial Discharge (PD) signals using clustering algorithms.}
+      \resumeItemListEnd
+      
+  \resumeSubHeadingListEnd
+
+
+%-----------PUBLICATIONS & PATENTS-----------
+\section{Selected Publications \& Patents}
+\vspace{-2pt}
+\small
+\begin{itemize}[leftmargin=0.25in, itemsep=2pt]
+    % --- Papers ---
+    \item \textbf{D. Han}, et al. ``The Geometric Bottleneck: Diagnosing Low-Resource Failure in Multilingual Vision-Language Encoders.'' \textit{Under review}. \textbf{(First author)}
+    \item D. Han, et al. ``KV Cache Compression for Inference.'' \textit{Under review}. \textbf{(Third author)}
+    \item J. Kim, J. Lee, \textbf{D. Han}, N. Kwak. ``Layerwise-priority-based Gradient Adjustment for Few-Shot Learning.'' \textit{Expert Systems with Applications} 275 (2025): 127053.
+    \item K.-H. Lee, E. Park, \textbf{D. Han}, S.-H. Na. ``CacheFocus: Dynamic Cache Re-Positioning for Efficient Retrieval-Augmented Generation.'' \textit{arXiv preprint} arXiv:2502.11101 (2025).
+    \item \textbf{D. Han}, E. Park, G. Lee, A. Lee, N. Kwak. ``MERLIN: Multimodal Embedding Refinement via LLM-based Iterative Navigation for Text-Video Retrieval-Rerank Pipeline.'' \textit{EMNLP 2024 (Industry Track)}.
+    \item \textbf{D. Han}, S. Seo, E. Park, S. Nam, N. Kwak. ``Unleash the Potential of CLIP for Video Highlight Detection.'' \textit{CVPR 2024 Workshops (ELVM)}.
+    \item \textbf{D. Han}, S. Seo, D. Jeon, J. Jang, C. Kong, N. Kwak. ``ConcatPlexer: Additional Dim1 Batching for Faster ViTs.'' \textit{NeurIPS 2023 Workshops (WANT)}. \textbf{(Oral Presentation)}
+    \item C. Kong, J. Kim, \textbf{D. Han}, N. Kwak. ``Few-Shot Image Generation with Mixup-Based Distance Learning.'' \textit{ECCV 2022}.
+    \item S. Seo, \textbf{D. Han}, Y. Chang, N. Kwak. ``MixNeRF: Modeling a Ray with Mixture Density for Novel View Synthesis from Sparse Inputs.'' \textit{CVPR 2023}.
+    
+    % --- Patents ---
+    \item \textbf{D. Han}, et al. ``Apparatus and Method for Automatic Video Editing for Highlight Video Production.'' \textit{Republic of Korea Patent Application 10-2023-0123836 (Pending)}.
+    \item \textbf{D. Han}, et al. ``Apparatus and Method for Video Quality Assessment and Real-User Reaction Prediction Based on Multi-Persona LLM Agents.'' \textit{Republic of Korea Patent Application 10-2025-0048599 (Pending)}.
+    \item \textbf{D. Han}, et al. ``Training Apparatus for Generating Interactive Video Editing Agents and Optimizing Agent Accuracy.'' \textit{Republic of Korea Patent Application 10-2025-0049593 (Pending)}.
+\end{itemize}
+
+
+%-----------AWARDS-----------
+\section{Honors \& Awards}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Meta Llama Korea Hackathon} $|$ \emph{3rd Place}}{Sep 2024}
+      \resumeItemListStart
+        \resumeItem{Built a conversational short-form video search engine using Llama 3.}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Big Contest Futures League} $|$ \emph{2nd Place (Excellence Award)}}{Dec 2020}
+      \resumeItemListStart
+        \resumeItem{Developed XGBoost/CNN models for sports data prediction.}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Best of the Best (BoB) Security Program} $|$ \emph{South Korean Gov-Funded Elite Training}}{July 2019 -- Mar 2020}
+      \resumeItemListStart
+        \resumeItem{Selected for the 8th cohort (Security Product Development); developed Windows memory forensic tools.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}

@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = []
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Application {
+  id        String   @id @default(cuid())
+  company   String
+  role      String
+  url       String?
+  location  String?
+  salaryMin Int?
+  salaryMax Int?
+  status    String   @default("bookmarked") // bookmarked, applied, screen, technical, onsite, offer, accepted, rejected
+  notes     String?
+  appliedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  events   ApplicationEvent[]
+  contacts Contact[]
+}
+
+model ApplicationEvent {
+  id            String   @id @default(cuid())
+  applicationId String
+  type          String   // status_change, interview_scheduled, note, follow_up
+  title         String
+  description   String?
+  date          DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+
+model Contact {
+  id            String  @id @default(cuid())
+  applicationId String
+  name          String
+  role          String?
+  email         String?
+  linkedin      String?
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+
+model Topic {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  parentId    String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent   Topic?  @relation("TopicTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children Topic[] @relation("TopicTree")
+
+  flashcards Flashcard[]
+}
+
+model Flashcard {
+  id         String   @id @default(cuid())
+  topicId    String
+  question   String
+  answer     String
+  interval   Int      @default(0)
+  repetition Int      @default(0)
+  efactor    Float    @default(2.5)
+  nextReview DateTime @default(now())
+  confidence Int      @default(1) // 1-5 self-assessment
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  topic   Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  reviews Review[]
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  flashcardId String
+  quality    Int      // 0-5 SM-2 quality
+  reviewedAt DateTime @default(now())
+
+  flashcard Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+}
+
+model QueueItem {
+  id        String   @id @default(cuid())
+  url       String
+  status    String   @default("pending") // pending, processing, completed, failed
+  error     String?
+  createdAt DateTime @default(now())
+}
